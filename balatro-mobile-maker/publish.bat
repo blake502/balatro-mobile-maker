@@ -45,3 +45,4 @@ rem move .\bin\publish\linux-arm\balatro-mobile-maker .\publish\balatro-mobile-m
 echo Building linux-arm64
 dotnet publish -o bin\publish\linux-arm64 --self-contained -f net8.0 --runtime linux-arm64 -p:PublishTrimmed=true
 move .\bin\publish\linux-arm64\balatro-mobile-maker .\publish\UNTESTED-balatro-mobile-maker-%app_version_name%-linux-arm64
+pause
