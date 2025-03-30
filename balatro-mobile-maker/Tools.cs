@@ -220,15 +220,33 @@ internal class Tools
     /// </summary>
     /// <param name="question">Prompt for the user</param>
     /// <returns>Status of prompt - true for 'Y', false for 'N'</returns>
-    public static bool AskQuestion(string question)
+    public static bool AskQuestion(string question, string defaultAnswer = "")
     {
+        string prompt; // Build the prompt depending on defaultAnswer
+
+        if (defaultAnswer == "y")
+            prompt = "(Y/n)";
+        else if (defaultAnswer == "n")
+            prompt = "(y/N)";
+        else
+            prompt = "(y/n)"; // No default provided
+
+        
         string input = null;
         do
         {
             if (input != null)
-                Log("Enter either 'Y' or 'N'!");
-            Log(question + " (y/n):");
+                Log("Enter either 'Y' or 'N'!");               
+            Log($"{question} {prompt}:");
             input = Console.ReadLine()?.ToLower();
+
+            // If input is empty, use the default answer (if available)
+            if (string.IsNullOrEmpty(input))
+            {
+                if (defaultAnswer == "y") return true;
+                if (defaultAnswer == "n") return false;
+                continue; // If no defualt is given, keep asking
+            }
         } while (input != "y" && input != "n");
 
         return input == "y";

@@ -28,15 +28,16 @@ internal class View
     public void Begin()
     {
         Log("====Balatro APK Maker====\n");
+        Log("The default options should fit most people's needs, but please read each question carefully.\n");
 
         //Initial prompts
-        _cleaup = AskQuestion("Would you like to automatically clean up once complete?");
-        _verboseMode = AskQuestion("Would you like to enable extra logging information?");
+        _cleaup = AskQuestion("Would you like to automatically clean up once complete?", "y");
+        _verboseMode = AskQuestion("Would you like to enable extra logging information?", "y");
 
         //If balatro.apk or balatro.ipa already exists, ask before beginning build process again
-        if (!(fileExists("balatro.apk") || fileExists("balatro.ipa")) || AskQuestion("A previous build was found... Would you like to build again?"))
+        if (!(fileExists("balatro.apk") || fileExists("balatro.ipa")) || AskQuestion("A previous build was found... Would you like to build again?", "y"))
         {
-            _androidBuild = AskQuestion("Would you like to build for Android?");
+            _androidBuild = AskQuestion("Would you like to build for Android?", "y");
             _iosBuild = AskQuestion("Would you like to build for iOS (experimental)?");
 
 
@@ -262,7 +263,7 @@ internal class View
         {
             #region Android options
             #region Auto-install
-            if (fileExists("balatro.apk") && AskQuestion("Would you like to automaticaly install balatro.apk on your Android device?"))
+            if (fileExists("balatro.apk") && AskQuestion("Would you like to automaticaly install balatro.apk on your Android device?", "y"))
             {
                 PrepareAndroidPlatformTools();
 
@@ -275,7 +276,7 @@ internal class View
 
             #region Save transfer
 
-            if (directoryExists(Environment.GetEnvironmentVariable("AppData") + "\\Balatro") && AskQuestion("Would you like to transfer saves from your Steam copy of Balatro to your Android device?"))
+            if (directoryExists(Environment.GetEnvironmentVariable("AppData") + "\\Balatro") && AskQuestion("Would you like to transfer saves from your Steam copy of Balatro to your Android device?", "y"))
             {
                 Log("Thanks to TheCatRiX for figuring out save transfers!");
 
@@ -298,7 +299,7 @@ internal class View
                 if (AskQuestion("Would you like to pull saves from your Android device?"))
                 {
                     Log("Warning! If Steam Cloud is enabled, it will overwrite the save you transfer!");
-                    while (!AskQuestion("Have you backed up your saves?"))
+                    while (!AskQuestion("Have you backed up your saves?", "n"))
                         Log("Please back up your saves! I am not responsible if your saves get deleted!");
 
                     PrepareAndroidPlatformTools();
