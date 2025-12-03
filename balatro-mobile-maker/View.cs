@@ -257,8 +257,8 @@ internal class View
             }
         }
 
-        //TODO: Implement for OSX and Linux!!!
-        if ((!_iosBuild || _androidBuild) && Platform.isWindows)
+        //TODO: Implement for OSX!!!
+        if ((!_iosBuild || _androidBuild) && (Platform.isWindows || Platform.isLinux))
         {
             #region Android options
             #region Auto-install
@@ -275,7 +275,7 @@ internal class View
 
             #region Save transfer
 
-            if (directoryExists(Environment.GetEnvironmentVariable("AppData") + "\\Balatro") && AskQuestion("Would you like to transfer saves from your Steam copy of Balatro to your Android device?"))
+            if (directoryExists(Platform.getGameSaveLocation()) && AskQuestion("Would you like to transfer saves from your Steam copy of Balatro to your Android device?"))
             {
                 Log("Thanks to TheCatRiX for figuring out save transfers!");
 
@@ -287,7 +287,11 @@ internal class View
                 useTool(ProcessTools.ADB, "shell mkdir /data/local/tmp/balatro/files");
                 useTool(ProcessTools.ADB, "shell mkdir /data/local/tmp/balatro/files/save");
                 useTool(ProcessTools.ADB, "shell mkdir /data/local/tmp/balatro/balatro/files/save/game");
-                useTool(ProcessTools.ADB, "push \"" + Platform.getGameSaveLocation() + "\\.\" /data/local/tmp/balatro/files/save/game");
+                if (Platform.isWindows)
+                    useTool(ProcessTools.ADB, "push \"" + Platform.getGameSaveLocation() + "\\.\" /data/local/tmp/balatro/files/save/game");
+                if (Platform.isLinux)
+                    useTool(ProcessTools.ADB, "push \"" + Platform.getGameSaveLocation() + "/.\" /data/local/tmp/balatro/files/save/game");
+                
                 useTool(ProcessTools.ADB, "shell am force-stop com.unofficial.balatro");
                 useTool(ProcessTools.ADB, "shell run-as com.unofficial.balatro cp -r /data/local/tmp/balatro/files .");
                 useTool(ProcessTools.ADB, "shell rm -r /data/local/tmp/balatro");

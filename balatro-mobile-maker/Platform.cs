@@ -16,7 +16,7 @@ internal class Platform
     //I'm not sure which way will be easier to work with, so I'm doing both.
     public static bool isWindows = System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
     private static bool isOSX = System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(OSPlatform.OSX);
-    private static bool isLinux = System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(OSPlatform.Linux);
+    public static bool isLinux = System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(OSPlatform.Linux);
 
     private static bool isX64 = System.Runtime.InteropServices.RuntimeInformation.OSArchitecture == Architecture.X64;
     private static bool isX86 = System.Runtime.InteropServices.RuntimeInformation.OSArchitecture == Architecture.X86;
@@ -30,10 +30,12 @@ internal class Platform
             RunCommand("platform-tools\\platform-tools\\adb.exe", args);
 
 
-        //TODO: Implement ADB for OSX and Linux
+        //TODO: Implement ADB for OSX
         if (isOSX) { /*...*/ }
 
-        if (isLinux) { /*...*/ }
+        if (isLinux)
+            RunCommand("/usr/bin/adb", args);
+
     }
 
     //Uses Java with args
