@@ -131,6 +131,17 @@ internal class Patching
             ApplyPatch("functions/button_callbacks.lua", "highdpi = (love.system.getOS() == 'OS X')", "    highdpi = (love.system.getOS() == 'OS X' or love.system.getOS() == 'Android' or love.system.getOS() == 'iOS')");
         }
 
+        if (AskQuestion("Would you like to swap gamepad buttons to match Nintendo Switch controller layout?"))
+        {
+            ApplyPatch("globals.lua", "self.F_SWAP_XY_BUTTONS = false", "    self.F_SWAP_XY_BUTTONS = true          --Swapping button function for X and Y buttons (mainly for switch)");
+
+            if (AskQuestion("Also swap A/B buttons? (Y = swap both A/B and X/Y, N = swap only X/Y)"))
+            {
+                ApplyPatch("globals.lua", "self.F_SWAP_AB_BUTTONS = false", "    self.F_SWAP_AB_BUTTONS = true          --Swapping button function for A and B buttons (mainly for switch)");
+                ApplyPatch("globals.lua", "self.F_SWAP_AB_PIPS = false", "    self.F_SWAP_AB_PIPS = true             --Swapping button pips for A and B buttons (mainly for switch)");
+            }
+        }
+
         if (AskQuestion("Would you like to apply the CRT shader disable patch? (Required for Pixel and some other devices!)"))
         {
             ApplyPatch("globals.lua", "crt = ", "            crt = 0,");
