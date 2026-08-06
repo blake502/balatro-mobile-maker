@@ -26,7 +26,6 @@ Please review the **Notes** section before you begin.
 
 ## Notes
  - This script assumes that **Balatro.exe** or **Game.love** is located in the default *Steam* directory. If it is not, simply copy your **Balatro.exe** or **Game.love** to the same folder as **balatro-mobile-maker**
- - This script will automatically download [7-Zip](https://www.7-zip.org/)
  ### For Android:
  - This script will automatically download [OpenJDK](https://www.microsoft.com/openjdk)
  - This script will automatically download [APK Tool](https://apktool.org/)
@@ -41,12 +40,10 @@ Please review the **Notes** section before you begin.
  - [Every contributor](https://github.com/blake502/balatro-mobile-maker/graphs/contributors)
  - Developers of [uber-apk-signer](https://github.com/patrickfav/uber-apk-signer)
  - Developers of [LÖVE](https://love2d.org/)
- - Developers of [7-Zip](https://www.7-zip.org/)
  - Developers of [APKTool](https://apktool.org/)
  - Delevopers of [Balatro](https://www.playbalatro.com/)
 
  ## License
- - [7-Zip](https://github.com/ip7z/7zip/blob/main/DOC/License.txt) is licensed under the GNU LGPL license.
  - This project uses [APKTool](https://github.com/iBotPeaches/Apktool/blob/master/LICENSE.md)
  - This project uses [uber-apk-signer](https://github.com/patrickfav/uber-apk-signer/blob/main/LICENSE)
  - This project uses [LÖVE](https://github.com/love2d/love/blob/main/license.txt)

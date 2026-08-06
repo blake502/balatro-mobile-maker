@@ -115,6 +115,39 @@ internal class Platform
         return "";
     }
 
+    //Checks whether OpenJDK has already been extracted to disk
+    public static bool openJDKExists()
+    {
+        if (isWindows)
+            return fileExists("jdk-21.0.3+9\\bin\\java.exe");
+
+        if (isOSX)
+            return fileExists("jdk-21.0.3+9/Contents/Home/bin/java");
+
+        if (isLinux)
+            return fileExists("jdk-21.0.3+9/bin/java");
+
+        return false;
+    }
+
+    //Checks whether the OpenJDK archive still needs to be downloaded.
+    //Avoids re-downloading the ~200 MB tarball on every run when a previous
+    //download or extraction is still usable.
+    public static bool openJDKDownloadNeeded()
+    {
+        if (openJDKExists())
+            return false;
+
+        //A previously downloaded, intact archive can be extracted instead of re-downloaded
+        if (isWindows && fileExists("openjdk.zip") && IsValidDownload("openjdk.zip"))
+            return false;
+
+        if ((isOSX || isLinux) && fileExists("openjdk.tar.gz") && IsValidDownload("openjdk.tar.gz"))
+            return false;
+
+        return true;
+    }
+
 
     public static string getGameSaveLocation()
     {
