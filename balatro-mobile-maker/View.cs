@@ -49,7 +49,7 @@ internal class View
                     //Downloading tools. Handled in threads to allow simultaneous downloads
                     Thread[] downloadThreads =
                     [
-                        new Thread(() => { TryDownloadFile("OpenJDK", Platform.getOpenJDKDownloadLink(), "openjdk"); }),
+                        new Thread(() => { if (Platform.openJDKDownloadNeeded()) TryDownloadFile("OpenJDK", Platform.getOpenJDKDownloadLink(), "openjdk"); }),
 
                         new Thread(() => { TryDownloadFile("APKTool", ApktoolLink, "apktool.jar"); }),
                         new Thread(() => { TryDownloadFile("uber-apk-signer", UberapktoolLink, "uber-apk-signer.jar"); }),
@@ -137,7 +137,7 @@ internal class View
                     }
 
                     //Unpack Love2D APK
-                    useTool(ProcessTools.Java, "-jar -Xmx1G -Duser.language=en -Dfile.encoding=UTF8 -Djdk.util.zip.disableZip64ExtraFieldValidation=true -Djdk.nio.zipfs.allowDotZipEntry=true \"apktool.jar\" d -s -o balatro-apk love-11.5-android-embed.apk");
+                    useTool(ProcessTools.Java, "-Xmx1G -Duser.language=en -Dfile.encoding=UTF8 -Djdk.util.zip.disableZip64ExtraFieldValidation=true -Djdk.nio.zipfs.allowDotZipEntry=true -jar \"apktool.jar\" d -s -o balatro-apk love-11.5-android-embed.apk");
 
                     //Check for failure
                     if (!directoryExists("balatro-apk"))
@@ -215,7 +215,7 @@ internal class View
                 {
                     #region Packing APK
                     Log("Repacking APK...");
-                    useTool(ProcessTools.Java, "-jar -Xmx1G -Duser.language=en -Dfile.encoding=UTF8 -Djdk.util.zip.disableZip64ExtraFieldValidation=true -Djdk.nio.zipfs.allowDotZipEntry=true \"apktool.jar\" b -o balatro.apk balatro-apk");
+                    useTool(ProcessTools.Java, "-Xmx1G -Duser.language=en -Dfile.encoding=UTF8 -Djdk.util.zip.disableZip64ExtraFieldValidation=true -Djdk.nio.zipfs.allowDotZipEntry=true -jar \"apktool.jar\" b -o balatro.apk balatro-apk");
 
                     if (!fileExists("balatro.apk"))
                     {
