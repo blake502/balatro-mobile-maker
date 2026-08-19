@@ -25,8 +25,8 @@ Please review the **Notes** section before you begin.
 - **CRT Shader Disable** — Disables the CRT Shader (Recommended for Pixel and some other devices)
 
 ## Notes
- - This script assumes that **Balatro.exe** or **Game.love** is located in the default *Steam* directory. If it is not, simply copy your **Balatro.exe** or **Game.love** to the same folder as **balatro-mobile-maker**
- - This script will automatically download [7-Zip](https://www.7-zip.org/)
+ - This script assumes that **Balatro.exe** (Windows/Linux) or **Balatro.love** (macOS) is located in the default *Steam* directory. If it is not, simply copy it to the same folder as **balatro-mobile-maker**. Note that on macOS the file must be named **Balatro.love**, not **Game.love** — using the wrong name makes the script report that it can't find the game.
+ - On macOS, the released binary isn't signed, so Gatekeeper will block it the first time you run it. Either run `xattr -d com.apple.quarantine balatro-mobile-maker` in Terminal before launching it, or open **System Settings → Privacy & Security** and click "Open Anyway" after the first blocked attempt.
  ### For Android:
  - This script will automatically download [OpenJDK](https://www.microsoft.com/openjdk)
  - This script will automatically download [APK Tool](https://apktool.org/)
